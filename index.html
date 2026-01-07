@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>FLOWER</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Importmap：讓你可以直接用 three 的 module（不用打包工具） -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/examples/jsm/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="page">
+    <!-- top thin bar -->
+    <div class="topbar">
+      <button class="hamburger" id="navToggle">☰</button>
+      <div class="search">
+        <span class="icon">🔍</span>
+        <input id="searchInput" placeholder="" />
+      </div>
+
+      <button class="pill small" id="btnCart">shopping cart</button>
+
+      <div class="user">
+        <span class="userIcon">👤</span>
+        <button class="pill small" id="btnLogin">Log in</button>
+      </div>
+    </div>
+
+    <!-- big title band -->
+    <div class="hero">
+      <h1><img src="./flowerimage/logo.png" alt="FLOWER" style="height: 130px; vertical-align: middle;"></h1>
+    </div>
+
+    <!-- nav pills -->
+    <div class="navRow">
+      <button class="pill nav active" data-page="main">main</button>
+      <button class="pill nav" data-page="news">news</button>
+      <button class="pill nav" data-page="about">about</button>
+      <button class="pill nav" data-page="product">product</button>
+    </div>
+
+    <!-- content area -->
+    <main class="content">
+      <!-- MAIN PAGE: three.js canvas -->
+      <section class="panel show" id="panelMain">
+        <canvas id="c"></canvas>
+
+        <!-- 可選：角落提示 -->
+
+      </section>
+
+      <!-- ABOUT PAGE -->
+      <section class="panel" id="panelAbout">
+        <h2 class="aboutTitle">About / Contact Us</h2>
+
+        <div class="cardGrid">
+          <article class="infoCard">
+            <h3>Flower</h3>
+            <p>Whatever the occasion, we hope flowers can be a gentle and constant companion.</p>
+          </article>
+
+          <article class="infoCard">
+            <h3>Brand Story</h3>
+            <p>Every flower is like a story, we use design and composition to let emotions be seen and collected.</p>
+          </article>
+
+          <article class="infoCard">
+            <h3>Design Concept</h3>
+            <p>With simple and white space, and soft colors, we highlight the main character - the flower. Interaction
+              makes users explore actively, rather than passively reading.</p>
+          </article>
+        </div>
+
+        <div class="ctaRow">
+          <a class="primaryBtn" href="https://line.me/" target="_blank" rel="noreferrer">官方 Line 聯繫</a>
+        </div>
+
+        <div class="contactBlock">
+          <h2>聯絡方式 &amp; 店面位置</h2>
+          <ul>
+            <li><span>官方 LINE：</span>*****</li>
+            <li><span>電話：</span>123456789</li>
+            <li><span>地址：</span>134567890</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PRODUCT PAGE -->
+      <section class="panel" id="panelProduct">
+        <section class="product-section">
+
+
+          <div class="product-content">
+            <aside class="product-sidebar">
+              <p class="zone-title">Browse</p>
+              <button class="zone-btn" type="button" data-filter="all">All</button>
+              <button class="zone-btn" type="button" data-filter="seasonal">Seasonal</button>
+              <button class="zone-btn" type="button" data-filter="classic">Classic Flowers</button>
+              <button class="zone-btn" type="button" data-filter="gifts">CBouquets &amp; Gifts</button>
+            </aside>
+
+            <section class="products">
+              <div class="title-row">
+                <h2>Bouquet Gallery</h2>
+                <span aria-hidden="true">freshly styled picks</span>
+              </div>
+              <div class="divider"></div>
+
+              <div class="grid">
+                <article class="card" data-name="Rose Reverie" data-price="48">
+                  <div class="card-image"><img src="./flowerimage/rpse.png" alt="Rose Reverie" /></div>
+                  <div class="name">Rose Reverie</div>
+                  <div class="price">$48</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+                <article class="card" data-name="Peony Blush" data-price="56">
+                  <div class="card-image"><img src="./flowerimage/penoy.png" alt="Peony Blush" /></div>
+                  <div class="name">Peony Blush</div>
+                  <div class="price">$46</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+                <article class="card" data-name="Sunny Day" data-price="38">
+                  <div class="card-image"><img src="./flowerimage/sunflower.png" alt="Sunny Day" /></div>
+                  <div class="name">Sunny Day</div>
+                  <div class="price">$38</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+                <article class="card" data-name="Lilies in Light" data-price="44">
+                  <div class="card-image"><img src="./flowerimage/lily.png" alt="Lilies in Light" /></div>
+                  <div class="name">Lilies in Light</div>
+                  <div class="price">$44</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+                <article class="card" data-name="Daisy Dream" data-price="32">
+                  <div class="card-image"><img src="./flowerimage/daisy.png" alt="Daisy Dream" /></div>
+                  <div class="name">Daisy Dream</div>
+                  <div class="price">$32</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+                <article class="card" data-name="Evening Petals" data-price="52">
+                  <div class="card-image"><img src="./flowerimage/lilyofvalley.png" alt="Evening Petals" /></div>
+                  <div class="name">Evening Petals</div>
+                  <div class="price">$52</div>
+                  <div class="card-controls">
+                    <button class="qty-btn minus">−</button>
+                    <span class="card-qty">0</span>
+                    <button class="qty-btn plus">+</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <!-- NEWS PAGE -->
+      <section class="panel" id="panelNews">
+        <h2 class="aboutTitle">News</h2>
+        <div class="news-stack">
+          <article class="infoCard active">
+            <h3>Latest Updates</h3>
+            <p>Welcome to our news tab.</p>
+          </article>
+          <article class="infoCard">
+            <h3>Featured: Sunny Day</h3>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <img src="./flowerimage/sunflower.png" alt="Sunny Day"
+                style="width:80px; height:80px; border-radius:12px; object-fit:cover;">
+              <p style="margin:0;">Brighten your room with our most popular yellow tulips.</p>
+            </div>
+          </article>
+          <article class="infoCard">
+            <h3>Join Our Newsletter</h3>
+            <p style="margin-bottom:8px;">Get hints for flower care & exclusives.</p>
+            <div style="display:flex; gap:6px;">
+              <input type="email" placeholder="Email..."
+                style="flex:1; padding:8px; border-radius:8px; border:1px solid #ccc;">
+              <button class="primaryBtn2" style="padding:8px 12px; font-size:14px;">Join</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modalBackdrop" id="cartModal">
+    <div class="modal">
+      <div class="modalHeader">
+        <h3>Shopping Cart</h3>
+        <button class="iconBtn" data-close="cartModal">✕</button>
+      </div>
+      <div class="modalBody">
+        <div id="cartList"></div>
+        <div class="modalActions">
+
+          <button class="primaryBtn2" data-close="cartModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modalBackdrop" id="loginModal">
+    <div class="modal">
+      <div class="modalHeader">
+        <h3>Log in</h3>
+        <button class="iconBtn" data-close="loginModal">✕</button>
+      </div>
+      <div class="modalBody">
+        <label class="field">
+          <span>Email</span>
+          <input id="loginEmail" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="loginPw" type="password" placeholder="••••••••" />
+        </label>
+
+        <div class="modalActions">
+
+          <button class="primaryBtn2" id="loginSubmit">Log in</button>
+        </div>
+        <p class="smallTip" id="loginTip"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>

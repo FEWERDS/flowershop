@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLOWER | Product</title>
+  <link rel="stylesheet" href="./product.css" />
+</head>
+
+<body>
+  <header class="global-header">
+    <div class="logo">FLOWER</div>
+    <input class="search" type="search" placeholder="Search bouquets" />
+    <div class="actions">
+      <button type="button" onclick="window.location.href='index.html'">Home</button>
+      <button type="button" onclick="window.location.href='cart.html'">Cart</button>
+      <button type="button" onclick="window.location.href='login.html'">Log in</button>
+    </div>
+  </header>
+
+
+
+  <main class="content">
+    <aside class="sidebar">
+      <p class="zone-title">Browse</p>
+      <button class="zone-btn" type="button" data-filter="all">All</button>
+      <button class="zone-btn" type="button" data-filter="seasonal">Seasonal</button>
+      <button class="zone-btn" type="button" data-filter="classic">Classic Flowers</button>
+      <button class="zone-btn" type="button" data-filter="gifts">CBouquets &amp; Gifts</button>
+    </aside>
+
+    <section class="products">
+      <div class="title-row">
+        <h2>Bouquet Gallery</h2>
+        <span aria-hidden="true">freshly styled picks</span>
+      </div>
+      <div class="divider"></div>
+
+      <div class="grid">
+        <article class="card" data-name="Rose Reverie">
+          <div class="card-image"><img src="./flowerimage/rpse.png" alt="Rose Reverie" /></div>
+          <div class="name">Rose Reverie</div>
+          <div class="price">$48</div>
+        </article>
+        <article class="card" data-name="Peony Blush">
+          <div class="card-image"><img src="./flowerimage/penoy.png" alt="Peony Blush" /></div>
+          <div class="name">Peony Blush</div>
+          <div class="price">$46</div>
+        </article>
+        <article class="card" data-name="Sunny Day">
+          <div class="card-image"><img src="./flowerimage/sunflower.png" alt="Sunny Day" /></div>
+          <div class="name">Sunny Day</div>
+          <div class="price">$38</div>
+        </article>
+        <article class="card" data-name="Lilies in Light">
+          <div class="card-image"><img src="./flowerimage/lily.png" alt="Lilies in Light" /></div>
+          <div class="name">Lilies in Light</div>
+          <div class="price">$44</div>
+        </article>
+        <article class="card" data-name="Daisy Dream">
+          <div class="card-image"><img src="./flowerimage/daisy.png" alt="Daisy Dream" /></div>
+          <div class="name">Daisy Dream</div>
+          <div class="price">$32</div>
+        </article>
+        <article class="card" data-name="Evening Petals">
+          <div class="card-image"><img src="./flowerimage/lilyofvalley.png" alt="Evening Petals" /></div>
+          <div class="name">Evening Petals</div>
+          <div class="price">$52</div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.zone-btn[data-filter]');
+      const cards = Array.from(document.querySelectorAll('.products .card'));
+
+      const filters = {
+        all: null, // show all
+        seasonal: ['Lilies in Light'],
+        classic: ['Rose Reverie', 'Sunny Day', 'Daisy Dream'],
+        gifts: ['Daisy Dream', 'Rose Reverie', 'Peony Blush', 'Lilies in Light']
+      };
+
+      function applyFilter(key) {
+        const allowed = filters[key];
+        cards.forEach(card => {
+          const name = card.getAttribute('data-name');
+          const show = !allowed || allowed.includes(name);
+          card.style.display = show ? '' : 'none';
+        });
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === key));
+      }
+
+      buttons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+      // default view
+      applyFilter('all');
+
+      // add-to-cart for standalone product page
+      function getCart() {
+        try { return JSON.parse(localStorage.getItem('cartItems') || '[]'); } catch { return []; }
+      }
+      function saveCart(items) { localStorage.setItem('cartItems', JSON.stringify(items)); }
+      function addToCart(name) {
+        const items = getCart();
+        const found = items.find(i => i.name === name);
+        if (found) { found.qty += 1; } else { items.push({ name, qty: 1 }); }
+        saveCart(items);
+      }
+
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name') || card.querySelector('.name')?.textContent?.trim();
+        if (!name) return;
+        card.addEventListener('click', () => addToCart(name));
+      });
+    })();
+  </script>
+</body>
+
+</html>
