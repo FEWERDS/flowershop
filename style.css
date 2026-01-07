@@ -83,6 +83,12 @@ body {
   opacity: 0.75;
 }
 
+.cart-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* hero */
 .hero {
   height: 140px;
@@ -373,7 +379,7 @@ body {
 
   /* Hide items by default on mobile */
   .topbar .search,
-  .topbar #btnCart,
+  .topbar .cart-group,
   .topbar .user {
     display: none;
     width: 100%;
@@ -382,7 +388,7 @@ body {
 
   /* Show items when expanded */
   .topbar.expanded .search,
-  .topbar.expanded #btnCart,
+  .topbar.expanded .cart-group,
   .topbar.expanded .user {
     display: flex;
   }
@@ -399,10 +405,9 @@ body {
     justify-content: flex-start;
   }
 
-  #btnCart {
+  .cart-group {
     order: 3;
     width: 100%;
-    text-align: center;
   }
 
   /* Existing Mobile Styles */
